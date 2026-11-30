@@ -50,6 +50,14 @@
       "default": "false"
     },
     {
+      "option_type": "config_meta",
+      "data_type": "boolean",
+      "name": "intelligent_robot",
+      "display_name": "intelligent_robot",
+      "value": "",
+      "default": "false"
+    },
+    {
       "option_type": "custom",
       "data_type": "string",
       "name": "CUSTOM_API_URL",
