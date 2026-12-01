@@ -40,6 +40,44 @@ def test_main_without_result_or_exit(tmp_path):
     assert any("sys.exit(1)" in e for e in report.errors)
 
 
+BOTRPA_ROBOT = """from zibloh_rpa_lib import BotRPA, paso
+
+
+class MiRobot(BotRPA):
+    @paso("Uno")
+    def step_1(self):
+        pass
+"""
+
+
+def test_botrpa_robot_needs_no_explicit_result_or_exit(tmp_path):
+    # Bewi-style: the BotRPA subclass lives in a package and main.py only runs it.
+    report = packaging.validate(_robot(tmp_path, {
+        "robot/__init__.py": "",
+        "robot/bot.py": BOTRPA_ROBOT,
+        "main.py": "from robot.bot import MiRobot\n\nif __name__ == '__main__':\n    MiRobot().ejecutar()\n",
+    }))
+    assert not any("final result" in e or "sys.exit(1)" in e for e in report.errors), report.errors
+
+
+def test_botrpa_robot_in_main_is_valid(tmp_path):
+    report = packaging.validate(_robot(tmp_path, {
+        "main.py": BOTRPA_ROBOT + "\nif __name__ == '__main__':\n    MiRobot(ia_contexto='x').ejecutar()\n",
+    }))
+    assert not any("final result" in e or "sys.exit(1)" in e for e in report.errors), report.errors
+
+
+def test_botrpa_class_without_ejecutar_still_needs_the_contract(tmp_path):
+    report = packaging.validate(_robot(tmp_path, {"main.py": BOTRPA_ROBOT}))
+    assert any("final result" in e for e in report.errors)
+    assert any("sys.exit(1)" in e for e in report.errors)
+
+
+def test_ejecutar_without_botrpa_still_needs_the_contract(tmp_path):
+    report = packaging.validate(_robot(tmp_path, {"main.py": "class X:\n    def ejecutar(self): pass\n\nX().ejecutar()\n"}))
+    assert any("final result" in e for e in report.errors)
+
+
 def test_credentials_and_secret_patterns_are_errors(tmp_path):
     report = packaging.validate(_robot(tmp_path, {
         "main.py": GOOD_MAIN + '\nKEY = "AKIAABCDEFGHIJKLMNOP"\n',
