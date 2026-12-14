@@ -17,7 +17,7 @@ Claude cannot do these. Tell the user who has to do them:
    Warehouse (plus `warehouse_approvals` for approval flows).
 2. **A company admin** to approve the login in the browser (step 2). If the user is not an
    admin, an admin can open the same link and approve it.
-3. **Network access to `app.zibloh.com`** (`devapp.zibloh.com` for dev, `devappv1.zibloh.com` for devv1, `appv1.zibloh.com` for prodv1). If a call fails with
+3. **Network access to `app.zibloh.com`** (`devapp.zibloh.com` for dev, `devappv1.zibloh.com` for devv1). If a call fails with
    `403` and `blocked-by-allowlist`, that is Claude's own network allowlist, not Zibloh:
    - Claude Desktop / claude.ai: an organization Owner adds `app.zibloh.com` in
      *Organization settings → Capabilities → Code execution* (additional allowed domains).
@@ -32,7 +32,7 @@ Configuración de empresa → Launchers).
 
 ## 2. Log in (browser approval)
 
-Call the `auth_login` MCP tool (`env: "prod"`; `"dev"` only for Milmoh's test platform, `"devv1"` for that same platform with the login on the frontend v1; `"prodv1"`, prod through the frontend v1, is not live yet). It returns
+Call the `auth_login` MCP tool (`env: "prod"`; `"dev"` only for Milmoh's test platform, `"devv1"` for that same platform with the login on the frontend v1). It returns
 a `verification_url` and a `user_code` and tries to open the browser. Tell the user, in one short
 message:
 

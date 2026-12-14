@@ -61,7 +61,7 @@ From Claude Code, just ask ("log me in to Zibloh"): Claude calls the `auth_login
 terminal:
 
 ```bash
-zibloh login            # --env dev for Milmoh's dev platform (--env devv1 / prodv1: dev / prod with the login on the frontend v1)
+zibloh login            # --env dev for Milmoh's dev platform (--env devv1: same, login on the frontend v1)
 zibloh whoami
 ```
 

@@ -108,4 +108,3 @@ def test_prompt_hook_blocks_api_keys():
 def test_devv1_logs_in_through_the_frontend_v1():
     assert config.resolve_base_url("devv1") == "https://devappv1.zibloh.com/api/v1"
     assert browser_login.web_url(config.resolve_base_url("devv1")) == "https://devappv1.zibloh.com"
-    assert browser_login.web_url(config.resolve_base_url("prodv1")) == "https://appv1.zibloh.com"
