@@ -1,4 +1,4 @@
-requests==2.32.3
+requests==2.33.0
 # Solo si el robot escribe en el Datawarehouse (ver main_warehouse.py).
 # Mientras no este en PyPI: pip install ./zibloh-back-end/warehouse-sdk
 # zibloh-warehouse>=0.1.0
