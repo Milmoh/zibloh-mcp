@@ -88,6 +88,9 @@ Rules:
 - Keep `log_message` short and user-facing (it is shown in the web app and in emails). Keep logs
   concise: the cloud keeps only the first and last 5 MB of each stream.
 - Wrap `main()` in `try/except Exception`: stderr line, final error JSON, `sys.exit(1)`.
+- Robots built on `zibloh_rpa_lib`'s `BotRPA` (Windows launcher) already follow this: `ejecutar()`
+  prints the progress and final lines (with `user_message`/`diagnosis` on failure) and re-raises, so
+  `main.py` just calls `MiRobot().ejecutar()`; `validate` accepts that without `emit_runner_result`.
 
 ## Reports and email (mail.html)
 

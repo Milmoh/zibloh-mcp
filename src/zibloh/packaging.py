@@ -141,6 +141,18 @@ def _requirement_names(req_file: Path) -> list[tuple[str, str]]:
     return result
 
 
+_BOTRPA_CLASS = re.compile(r"class\s+\w+\s*\([^)]*\bBotRPA\b")
+_BOTRPA_RUN = re.compile(r"\.ejecutar\(\s*\)")
+
+
+def _runs_botrpa(main_source: str, py_sources: dict[str, str]) -> bool:
+    """main.py runs a zibloh_rpa_lib BotRPA robot: some module subclasses BotRPA (imported from
+    zibloh_rpa_lib) and main.py calls .ejecutar()."""
+    if not _BOTRPA_RUN.search(main_source):
+        return False
+    return any("zibloh_rpa_lib" in text and _BOTRPA_CLASS.search(text) for text in py_sources.values())
+
+
 def validate(root: Path, target: Optional[str] = None) -> Report:
     """Check a robot directory. `target`: "cloud", "onprem" or None (both kinds of warnings)."""
     report = Report()
@@ -155,6 +167,7 @@ def validate(root: Path, target: Optional[str] = None) -> Report:
 
     local_modules = set()
     all_imports: dict[str, set[str]] = {}
+    py_sources: dict[str, str] = {}
     for path in iter_package_files(root):
         rel = path.relative_to(root).as_posix()
         report.files.append(rel)
@@ -183,6 +196,7 @@ def validate(root: Path, target: Optional[str] = None) -> Report:
                     report.errors.append(f"{rel}: contains what looks like a {label}; move it to a secret")
             if path.suffix == ".py":
                 all_imports[rel] = _imports(text)
+                py_sources[rel] = text
 
     # Top-level directories are importable packages/namespaces too.
     local_modules.update(p.name for p in root.iterdir() if p.is_dir() and p.name not in EXCLUDED_DIRS)
@@ -192,8 +206,11 @@ def validate(root: Path, target: Optional[str] = None) -> Report:
 
     if main.is_file():
         source = main.read_text(encoding="utf-8", errors="replace")
-        has_result = "emit_runner_result" in source or re.search(r"""["']status["']\s*:\s*["']success["']""", source)
-        has_exit = re.search(r"\b(sys\.)?exit\(\s*1\s*\)", source)
+        # Robots built on zibloh_rpa_lib's BotRPA: ejecutar() prints the final result line itself
+        # and re-raises on failure, so the process exits non-zero. Nothing to write in main.py.
+        botrpa = _runs_botrpa(source, py_sources)
+        has_result = botrpa or "emit_runner_result" in source or re.search(r"""["']status["']\s*:\s*["']success["']""", source)
+        has_exit = botrpa or re.search(r"\b(sys\.)?exit\(\s*1\s*\)", source)
         if not has_result:
             report.errors.append('main.py never prints a final result line ({"status": "success"|"error", ...}); use emit_runner_result()')
         if not has_exit:
