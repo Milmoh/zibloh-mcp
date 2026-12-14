@@ -105,14 +105,14 @@ def _login_worker(pending: browser_login.Pending, profile: str) -> None:
 
 
 @server.tool(annotations=LOCAL)
-def auth_login(env: Literal["prod", "dev", "devv1"] = "prod", profile: Optional[str] = None) -> dict[str, Any]:
+def auth_login(env: Literal["prod", "dev", "devv1", "prodv1"] = "prod", profile: Optional[str] = None) -> dict[str, Any]:
     """Log this computer in through the browser. Returns a URL and a code: show both to the user,
     ask them to open the URL (it may already be open), check the code, pick the company and click
     Autorizar, then call auth_status. The key is saved as its own profile (named after the
     company unless `profile` is given) and becomes the default; other companies' profiles are kept.
     The API key goes straight to the local credentials file; it never passes through the
-    conversation. dev is Milmoh's test platform (devv1: the same platform through the frontend v1);
-    customers use prod."""
+    conversation. dev is Milmoh's test platform (devv1: the same platform through the frontend v1;
+    prodv1: prod through the frontend v1, not live yet); customers use prod."""
     try:
         pending = browser_login.start(config.resolve_base_url(env), env, client="mcp")
     except (browser_login.LoginFailed, config.ConfigError) as exc:

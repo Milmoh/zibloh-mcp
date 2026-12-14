@@ -28,6 +28,8 @@ ENVIRONMENTS = {
     "dev": "https://devapp.zibloh.com/api/v1",
     # Same dev backend, served through the frontend v1 host: the login opens v1's /cli-login.
     "devv1": "https://devappv1.zibloh.com/api/v1",
+    # Same for prod. Not live yet: appv1.zibloh.com does not exist until the frontend v1 reaches prod.
+    "prodv1": "https://appv1.zibloh.com/api/v1",
 }
 DEFAULT_ENV = "prod"
 DEFAULT_PROFILE = "default"

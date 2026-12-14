@@ -141,7 +141,7 @@ def _parse_assignments(pairs: List[str]) -> dict:
 @app.command()
 def login(
     ctx: typer.Context,
-    env: str = typer.Option(config.DEFAULT_ENV, "--env", help="prod, dev or devv1 (dev through the frontend v1)."),
+    env: str = typer.Option(config.DEFAULT_ENV, "--env", help="prod, dev, devv1 or prodv1 (dev/prod through the frontend v1)."),
     base_url: Optional[str] = typer.Option(None, "--base-url", help="Custom API base URL (overrides --env)."),
     profile: Optional[str] = typer.Option(None, "--profile", help="Profile name (default: named after the company)."),
     with_key: bool = typer.Option(False, "--with-key", help="Paste an existing API key (hidden prompt or stdin) instead of the browser. For CI and scripts."),
