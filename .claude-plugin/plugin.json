@@ -1,7 +1,7 @@
 {
   "name": "zibloh",
   "displayName": "Zibloh",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Write, deploy, configure, run and debug Zibloh robots, and work with the Zibloh Warehouse (document types, documents, approvals), from Claude Code.",
   "author": { "name": "Milmoh" },
   "homepage": "https://zibloh.com",
