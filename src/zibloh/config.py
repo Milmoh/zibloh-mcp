@@ -26,6 +26,8 @@ from typing import Optional
 ENVIRONMENTS = {
     "prod": "https://app.zibloh.com/api/v1",
     "dev": "https://devapp.zibloh.com/api/v1",
+    # Same dev backend, served through the frontend v1 host: the login opens v1's /cli-login.
+    "devv1": "https://devappv1.zibloh.com/api/v1",
 }
 DEFAULT_ENV = "prod"
 DEFAULT_PROFILE = "default"
@@ -96,15 +98,15 @@ def _slug(value: str) -> str:
 def profile_name_for(company_id: Optional[str], company_name: Optional[str], env: Optional[str],
                      base_url: Optional[str]) -> str:
     """Profile name for a login whose caller gave none: the profile already holding this company
-    on this API (so a re-login replaces its key), else the company's slug, `-dev` on dev."""
+    on this API (so a re-login replaces its key), else the company's slug, `-<env>` off prod."""
     data = _read()
     base = resolve_base_url(env, base_url)
     for name, stored in data["profiles"].items():
         if company_id and stored.get("company_id") == str(company_id) and stored.get("base_url") == base:
             return name
     name = _slug(company_name or "") or "company"
-    if env == "dev" and not base_url:
-        name += "-dev"
+    if env and env != "prod" and not base_url:
+        name += f"-{env}"
     if name in data["profiles"]:  # another company (or API) with the same name
         name = f"{name}-{str(company_id or '')[:8]}".rstrip("-")
     return name
